@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Monochrome Test App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>◼ ABOUT THIS APP ◻</h1>
+            <nav>
+                <a href="/">HOME</a>
+                <a href="/about">ABOUT</a>
+                <a href="/test-request">AJAX TEST</a>
+            </nav>
+        </header>
+
+        <main>
+            <div class="card">
+                <h2>TESTING APPLICATION FEATURES</h2>
+                <ul class="feature-list">
+                    <li>✓ FLASK BACKEND WITH MULTIPLE ROUTES</li>
+                    <li>✓ HTML FORMS WITH POST SUBMISSIONS</li>
+                    <li>✓ RESTFUL API ENDPOINTS (GET/POST)</li>
+                    <li>✓ AJAX REQUESTS WITH JAVASCRIPT</li>
+                    <li>✓ MONOCHROME MINIMALIST DESIGN</li>
+                    <li>✓ IN-MEMORY DATA STORAGE</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>API ENDPOINTS</h3>
+                <table class="api-table">
+                    <thead>
+                        <tr><th>METHOD</th><th>ENDPOINT</th><th>DESCRIPTION</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>GET</td><td>/api/test</td><td>TEST API CONNECTION</td></tr>
+                        <tr><td>GET</td><td>/api/data</td><td>GET STORED DATA</td></tr>
+                        <tr><td>POST</td><td>/api/submit</td><td>SUBMIT JSON DATA</td></tr>
+                        <tr><td>POST</td><td>/submit-form</td><td>SUBMIT FORM DATA</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h3>QUICK TEST COMMANDS</h3>
+                <div class="code-block">
+                    <code>
+                        # TEST GET ENDPOINT<br>
+                        curl http://localhost:5000/api/test<br><br>
+                        
+                        # TEST POST ENDPOINT<br>
+                        curl -X POST http://localhost:5000/api/submit \<br>
+                        &nbsp;&nbsp;-H "Content-Type: application/json" \<br>
+                        &nbsp;&nbsp;-d '{"test": "data"}'
+                    </code>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>MONOCHROME TEST APP | FLASK FRAMEWORK</p>
+        </footer>
+    </div>
+</body>
+</html>

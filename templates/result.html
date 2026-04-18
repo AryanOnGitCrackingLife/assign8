@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Result - Monochrome Test App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>◼ FORM SUBMISSION RESULT ◻</h1>
+            <nav>
+                <a href="/">HOME</a>
+                <a href="/about">ABOUT</a>
+                <a href="/test-request">AJAX TEST</a>
+            </nav>
+        </header>
+
+        <main>
+            <div class="card success-card">
+                <h2>✓ FORM SUBMITTED SUCCESSFULLY</h2>
+                <div class="result-details">
+                    <p><strong>NAME:</strong> {{ name }}</p>
+                    <p><strong>EMAIL:</strong> {{ email }}</p>
+                    <p><strong>MESSAGE:</strong> {{ message }}</p>
+                </div>
+                <a href="/" class="button">SUBMIT ANOTHER RESPONSE</a>
+            </div>
+        </main>
+
+        <footer>
+            <p>MONOCHROME TEST APP | FLASK FRAMEWORK</p>
+        </footer>
+    </div>
+</body>
+</html>

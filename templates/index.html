@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Application - Monochrome</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>◼ MONOCHROME TEST APP ◻</h1>
+            <nav>
+                <a href="/">HOME</a>
+                <a href="/about">ABOUT</a>
+                <a href="/test-request">AJAX TEST</a>
+            </nav>
+        </header>
+
+        <main>
+            <div class="card">
+                <h2>WELCOME TO THE TESTING APP</h2>
+                <p>A minimalist monochrome Flask application for testing purposes.</p>
+            </div>
+
+            <div class="card">
+                <h3>📝 SUBMIT FORM</h3>
+                <form action="/submit-form" method="POST">
+                    <div class="form-group">
+                        <label for="name">NAME:</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">EMAIL:</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">MESSAGE:</label>
+                        <textarea id="message" name="message" rows="4"></textarea>
+                    </div>
+                    
+                    <button type="submit">SUBMIT</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h3>🔌 API TEST</h3>
+                <button onclick="testAPI()">TEST GET API</button>
+                <div id="api-result" class="result-box"></div>
+            </div>
+        </main>
+
+        <footer>
+            <p>MONOCHROME TEST APP | FLASK FRAMEWORK</p>
+        </footer>
+    </div>
+
+    <script>
+        async function testAPI() {
+            const resultDiv = document.getElementById('api-result');
+            resultDiv.innerHTML = 'LOADING...';
+            
+            try {
+                const response = await fetch('/api/test');
+                const data = await response.json();
+                resultDiv.innerHTML = `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+            } catch (error) {
+                resultDiv.innerHTML = `ERROR: ${error.message}`;
+            }
+        }
+    </script>
+</body>
+</html>
